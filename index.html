@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitForge — Workout Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+<div id="app">
+
+  <!-- ── HEADER ───────────────────────────── -->
+  <header class="header">
+    <div class="header-logo">
+      <div class="logo-icon">⚡</div>
+      <span>FitForge</span>
+    </div>
+
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-view="today">Hoy</button>
+      <button class="nav-tab" data-view="dashboard">Dashboard</button>
+      <button class="nav-tab" data-view="history">Historial</button>
+      <button class="nav-tab" data-view="stats">Stats</button>
+      <button class="nav-tab" data-view="measurements">📐 Medidas</button>
+      <button class="nav-tab" data-view="nutrition">🍽️ Nutrición</button>
+      <button class="nav-tab" data-view="routines">Rutinas</button>
+      <button class="nav-tab" data-view="onboarding">🤖 Prompts</button>
+      <button class="nav-tab" data-view="profile">Perfil</button>
+      <button class="nav-tab" data-view="settings">⚙️</button>
+    </nav>
+
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Cambiar tema">🌙</button>
+  </header>
+
+  <!-- ── WEEK STRIP ───────────────────────── -->
+  <div style="background:var(--bg);border-bottom:1px solid var(--border);padding:12px 24px 8px">
+    <div class="week-strip" id="weekStrip"></div>
+  </div>
+
+  <!-- ── MAIN ─────────────────────────────── -->
+  <main class="main-content">
+
+    <!-- TODAY ─────────────────────────────── -->
+    <div class="view active" id="view-today">
+      <div id="todayHeader" class="today-header"></div>
+      <div id="todayContent"></div>
+    </div>
+
+    <!-- DASHBOARD ──────────────────────────── -->
+    <div class="view" id="view-dashboard">
+      <div class="page-header">
+        <div class="page-title">📊 Dashboard</div>
+        <div class="page-subtitle">Resumen de tu progreso</div>
+      </div>
+
+      <div class="grid-4 mb-4" id="dashboardStats"></div>
+
+      <div class="grid-2 gap-4">
+        <div class="card" id="phaseInfo"></div>
+
+        <div class="card">
+          <div class="section-label mb-3">Distribución de sesiones</div>
+          <div style="height:200px;position:relative">
+            <canvas id="splitChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-4">
+        <div class="section-label mb-3">Volumen semanal reciente</div>
+        <div style="height:220px;position:relative">
+          <canvas id="dashVolumeChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- HISTORY ────────────────────────────── -->
+    <div class="view" id="view-history">
+      <div class="page-header">
+        <div class="page-title">📋 Historial</div>
+        <div class="page-subtitle">Todas tus sesiones registradas</div>
+      </div>
+      <div id="historyList"></div>
+    </div>
+
+    <!-- STATS ──────────────────────────────── -->
+    <div class="view" id="view-stats">
+      <div class="page-header">
+        <div class="page-title">📈 Estadísticas</div>
+        <div class="page-subtitle">Evolución de cargas y volumen</div>
+      </div>
+
+      <div class="chart-section">
+        <div class="chart-section-title">Volumen por sesión</div>
+        <div class="chart-wrap">
+          <div class="chart-tabs">
+            <button class="chart-tab active" onclick="switchChartPeriod('week', this)">7 días</button>
+            <button class="chart-tab" onclick="switchChartPeriod('month', this)">30 días</button>
+            <button class="chart-tab" onclick="switchChartPeriod('quarter', this)">90 días</button>
+          </div>
+          <div style="height:240px;position:relative">
+            <canvas id="volumeChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-section">
+        <div class="chart-section-title">Progresión de carga por ejercicio</div>
+        <div class="chart-wrap">
+          <div class="chart-select-row">
+            <select class="exercise-selector form-select" id="exerciseSelector">
+              <option value="">— Elige ejercicio —</option>
+            </select>
+          </div>
+          <div style="height:240px;position:relative">
+            <canvas id="progressChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROUTINES ───────────────────────────── -->
+    <div class="view" id="view-routines">
+      <div class="page-header">
+        <div class="page-title">🗂 Rutinas</div>
+        <div class="page-subtitle">Gestiona e importa rutinas en formato JSON</div>
+      </div>
+      <div id="routinesContent"></div>
+    </div>
+
+    <!-- PROFILE ────────────────────────────── -->
+    <div class="view" id="view-profile">
+      <div class="page-header">
+        <div class="page-title">👤 Perfil</div>
+        <div class="page-subtitle">Datos personales y suplementación</div>
+      </div>
+      <div id="profileContent"></div>
+    </div>
+
+    <!-- SETTINGS ───────────────────────────── -->
+    <div class="view" id="view-settings">
+      <div class="page-header">
+        <div class="page-title">⚙️ Configuración</div>
+        <div class="page-subtitle">Audio, tema, playlists y datos</div>
+      </div>
+      <div id="settingsContent"></div>
+    </div>
+
+
+    <!-- MEASUREMENTS ───────────────────────── -->
+    <div class="view" id="view-measurements">
+      <div class="page-header">
+        <div class="page-title">📐 Medidas corporales</div>
+        <div class="page-subtitle">Check-in de progreso con fotos y gráficas</div>
+      </div>
+      <div id="measurementsContent"></div>
+    </div>
+
+    <!-- NUTRITION ──────────────────────────── -->
+    <div class="view" id="view-nutrition">
+      <div class="page-header">
+        <div class="page-title">🍽️ Nutrición diaria</div>
+        <div class="page-subtitle">Macros, alimentos y datos del wearable</div>
+      </div>
+      <div id="nutritionContent"></div>
+    </div>
+
+    <!-- ONBOARDING / PROMPTS ───────────────── -->
+    <div class="view" id="view-onboarding">
+      <div class="page-header">
+        <div class="page-title">🤖 Generador de prompts</div>
+        <div class="page-subtitle">Completa tu perfil y genera prompts para Claude</div>
+      </div>
+      <div id="onboardingContent"></div>
+    </div>
+
+  </main><!-- /main -->
+</div><!-- /app -->
+
+<!-- ── REST TIMER (flotante) ────────────────── -->
+<div class="rest-timer" id="restTimer">
+  <div>
+    <div class="rest-timer-label">Descanso</div>
+    <div class="rest-timer-count" id="restTimerCount">01:30</div>
+  </div>
+  <div class="rest-timer-bar">
+    <div class="rest-timer-fill" id="restTimerFill" style="width:100%"></div>
+  </div>
+  <button class="rest-timer-skip" id="restTimerSkip">Saltar ✕</button>
+</div>
+
+<!-- ── TOAST CONTAINER ──────────────────────── -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ── IMPORT MODAL ─────────────────────────── -->
+<div class="modal-overlay" id="importModal">
+  <div class="modal-box">
+    <div class="modal-title">📥 Importar rutina JSON</div>
+    <div class="modal-subtitle">
+      Pega aquí el JSON de tu rutina. Debe tener la estructura con <code>profile</code>, <code>routines</code> y <code>phases</code>.
+      El JSON reemplazará la rutina actual y se guardará en localStorage.
+    </div>
+    <textarea class="modal-textarea" id="importTextarea" placeholder='{ "profile": { "name": "..." }, "routines": [...] }'></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeImportModal()">Cancelar</button>
+      <button class="btn btn-primary" onclick="applyImportedJSON()">✓ Importar</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script src="modules.js"></script>
+</body>
+</html>

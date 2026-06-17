@@ -1,0 +1,893 @@
+{
+  "profile": {
+    "name": "Abay",
+    "age": 37,
+    "height_cm": 171,
+    "weight_kg": 69.4,
+    "body_fat_pct": 24,
+    "goal": "recomposition",
+    "training_start": "2025-06-09",
+    "current_phase": 1,
+    "diet_type": "lacto-vegetarian",
+    "equipment": [
+      "barbell",
+      "dumbbells",
+      "bench",
+      "pullup_bar",
+      "resistance_bands",
+      "stationary_bike",
+      "jump_rope"
+    ],
+    "equipment_details": {
+      "bar_weight_kg": 1,
+      "dumbbell_weights_kg": [
+        2.5,
+        5,
+        10,
+        12.5,
+        15
+      ],
+      "bands": [
+        "5-15 lbs",
+        "15-35 lbs",
+        "20-55 lbs",
+        "50-125 lbs"
+      ],
+      "max_barbell_load_kg": 36
+    }
+  },
+  "phases": [
+    {
+      "id": 1,
+      "name": "Adaptación",
+      "weeks": [
+        1,
+        4
+      ],
+      "kcal": 2200,
+      "protein_g": 130,
+      "carbs_g": 240,
+      "fat_g": 70,
+      "notes": "Técnica. Sin llegar al fallo muscular."
+    },
+    {
+      "id": 2,
+      "name": "Construcción",
+      "weeks": [
+        5,
+        10
+      ],
+      "kcal": 2500,
+      "protein_g": 145,
+      "carbs_g": 280,
+      "fat_g": 80,
+      "notes": "Progresión de cargas activa. Doble progresión."
+    },
+    {
+      "id": 3,
+      "name": "Definición",
+      "weeks": [
+        11,
+        16
+      ],
+      "kcal": 2100,
+      "protein_g": 150,
+      "carbs_g": 210,
+      "fat_g": 72,
+      "notes": "Cardio aumentado. HIIT 1×semana."
+    }
+  ],
+  "weekly_schedule": [
+    {
+      "day": "Lunes",
+      "session_key": "push"
+    },
+    {
+      "day": "Martes",
+      "session_key": "cardio"
+    },
+    {
+      "day": "Miércoles",
+      "session_key": "pull"
+    },
+    {
+      "day": "Jueves",
+      "session_key": "rest"
+    },
+    {
+      "day": "Viernes",
+      "session_key": "legs"
+    },
+    {
+      "day": "Sábado",
+      "session_key": "cardio"
+    },
+    {
+      "day": "Domingo",
+      "session_key": "rest"
+    }
+  ],
+  "routines": [
+    {
+      "id": "push",
+      "name": "PUSH",
+      "full_name": "Pecho · Hombros · Tríceps",
+      "day_label": "Lunes",
+      "color_key": "push",
+      "warmup": [
+        {
+          "name": "Movilidad de hombros (rotaciones)",
+          "duration_sec": 60,
+          "notes": "Círculos amplios hacia adelante y atrás"
+        },
+        {
+          "name": "Band pull-apart",
+          "sets": 2,
+          "reps": 15,
+          "notes": "Banda ligera, activa manguito rotador"
+        },
+        {
+          "name": "Flexiones lentas (50%)",
+          "sets": 2,
+          "reps": 10,
+          "notes": "Rango completo, prepara pecho y tríceps"
+        },
+        {
+          "name": "Press con banda (calentamiento)",
+          "sets": 1,
+          "reps": 15,
+          "notes": "Simula el patrón de empuje sin carga"
+        }
+      ],
+      "superseries": [
+        {
+          "id": "ss1",
+          "label": "Superserie 1",
+          "rest_between_exercises_sec": 0,
+          "rest_after_set_sec": 90,
+          "tip": "Sin descanso entre ejercicios. Descansa 90s después de completar ambos.",
+          "exercises": [
+            {
+              "id": "bench_press_bar",
+              "name": "Bench Press",
+              "equipment": "Barra larga + discos",
+              "muscles_primary": [
+                "Pectoral mayor"
+              ],
+              "muscles_secondary": [
+                "Tríceps",
+                "Deltoides anterior"
+              ],
+              "musclewiki_slug": "chest",
+              "target_sets": 4,
+              "rep_range": [
+                9,
+                12
+              ],
+              "rir_target": 1,
+              "default_weight_kg": 25,
+              "suggested_range_kg": [
+                20,
+                32.5
+              ],
+              "weight_note": "peso total en barra",
+              "notes": "Escápulas retraídas y deprimidas. Toca el pecho. Sube explosivo. Pies en el suelo."
+            },
+            {
+              "id": "incline_press_db",
+              "name": "Press Inclinado Mancuernas",
+              "equipment": "2× Hantel + Banco inclinado 30–45°",
+              "muscles_primary": [
+                "Pectoral clavicular"
+              ],
+              "muscles_secondary": [
+                "Hombro anterior",
+                "Tríceps"
+              ],
+              "musclewiki_slug": "chest",
+              "target_sets": 4,
+              "rep_range": [
+                8,
+                12
+              ],
+              "rir_target": 1,
+              "default_weight_kg": 12.5,
+              "suggested_range_kg": [
+                10,
+                15
+              ],
+              "weight_note": "peso por mancuerna",
+              "notes": "Banco a 30–45°. No bloquees codos arriba. Baja hasta sentir estiramiento."
+            }
+          ]
+        },
+        {
+          "id": "ss2",
+          "label": "Superserie 2",
+          "rest_between_exercises_sec": 0,
+          "rest_after_set_sec": 90,
+          "tip": "Hombros y lateral. Bajo volumen individual, alto efecto combinado.",
+          "exercises": [
+            {
+              "id": "overhead_press",
+              "name": "Press Militar de Pie",
+              "equipment": "Barra o Hanteln",
+              "muscles_primary": [
+                "Deltoides anterior",
+                "Deltoides medio"
+              ],
+              "muscles_secondary": [
+                "Tríceps",
+                "Trapecios"
+              ],
+              "musclewiki_slug": "shoulders",
+              "target_sets": 4,
+              "rep_range": [
+                8,
+                10
+              ],
+              "rir_target": 1,
+              "default_weight_kg": 7.5,
+              "suggested_range_kg": [
+                5,
+                12.5
+              ],
+              "weight_note": "peso por mancuerna (o total barra)",
+              "notes": "Core activado. No hiperextiendas lumbar. Barra pasa cerca de la cara."
+            },
+            {
+              "id": "lateral_raises",
+              "name": "Elevaciones Laterales",
+              "equipment": "2× Hantel",
+              "muscles_primary": [
+                "Deltoides medio"
+              ],
+              "muscles_secondary": [
+                "Trapecio superior"
+              ],
+              "musclewiki_slug": "shoulders",
+              "target_sets": 4,
+              "rep_range": [
+                13,
+                15
+              ],
+              "rir_target": 1,
+              "default_weight_kg": 5,
+              "suggested_range_kg": [
+                4,
+                7.5
+              ],
+              "weight_note": "peso por mancuerna",
+              "notes": "Codos ligeramente flexionados. Sube a altura de hombros. No uses impulso."
+            }
+          ]
+        },
+        {
+          "id": "ss3",
+          "label": "Superserie 3",
+          "rest_between_exercises_sec": 0,
+          "rest_after_set_sec": 75,
+          "tip": "Finisher de tríceps. Agotarás el músculo con dos ángulos distintos.",
+          "exercises": [
+            {
+              "id": "tricep_pushdown_band",
+              "name": "Extensión Tríceps Pushdown (Banda)",
+              "equipment": "Banda 15–35 lbs · punto de apoyo ~80cm",
+              "muscles_primary": [
+                "Tríceps"
+              ],
+              "muscles_secondary": [],
+              "musclewiki_slug": "triceps",
+              "target_sets": 4,
+              "rep_range": [
+                12,
+                15
+              ],
+              "rir_target": 1,
+              "default_weight_kg": null,
+              "suggested_range_kg": null,
+              "weight_note": "4 bandas por lado (anotar combinación usada)",
+              "notes": "Codos fijos a los costados. Extiende completo. Contrae 1s abajo."
+            },
+            {
+              "id": "diamond_pushups",
+              "name": "Flexiones Diamante (rodillas)",
+              "equipment": "Peso corporal",
+              "muscles_primary": [
+                "Tríceps"
+              ],
+              "muscles_secondary": [
+                "Pectoral"
+              ],
+              "musclewiki_slug": "triceps",
+              "target_sets": 4,
+              "rep_range": [
+                8,
+                12
+              ],
+              "rir_target": 1,
+              "default_weight_kg": null,
+              "suggested_range_kg": null,
+              "weight_note": "peso corporal",
+              "notes": "Alternativa a fondos (se hace en casa). Manos en diamante bajo el esternón."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pull",
+      "name": "PULL",
+      "full_name": "Espalda · Bíceps",
+      "day_label": "Miércoles",
+      "color_key": "pull",
+      "warmup": [
+        {
+          "name": "Colgado pasivo en barra",
+          "duration_sec": 30,
+          "notes": "Descomprime columna, activa agarre"
+        },
+        {
+          "name": "Band pull-apart",
+          "sets": 2,
+          "reps": 20,
+          "notes": "Manguito rotador y retracción escapular"
+        },
+        {
+          "name": "Remo con banda (calentamiento)",
+          "sets": 2,
+          "reps": 12,
+          "notes": "Activa espalda media antes de cargar"
+        },
+        {
+          "name": "Chin-up negativo lento",
+          "sets": 1,
+          "reps": 5,
+          "notes": "Baja en 5 segundos. Solo la fase negativa."
+        }
+      ],
+      "superseries": [
+        {
+          "id": "ss1",
+          "label": "Superserie 1",
+          "rest_between_exercises_sec": 0,
+          "rest_after_set_sec": 90,
+          "tip": "Pull-up + remo: vertical y horizontal. Trabajan espalda desde dos ángulos.",
+          "exercises": [
+            {
+              "id": "pullups",
+              "name": "Pull-ups / Chin-ups",
+              "equipment": "Barra de dominadas",
+              "muscles_primary": [
+                "Dorsal ancho",
+                "Bíceps"
+              ],
+              "muscles_secondary": [
+                "Romboides",
+                "Trapecio medio"
+              ],
+              "musclewiki_slug": "back",
+              "target_sets": 4,
+              "rep_range": [
+                5,
+                10
+              ],
+              "rir_target": 1,
+              "default_weight_kg": null,
+              "suggested_range_kg": null,
+              "weight_note": "peso corporal (banda asistencia si necesitas)",
+              "notes": "Pecho al frente. Retrae escápulas al inicio. Baja controlado."
+            },
+            {
+              "id": "barbell_row",
+              "name": "Remo con Barra",
+              "equipment": "Barra larga + discos",
+              "muscles_primary": [
+                "Dorsal ancho",
+                "Trapecio medio",
+                "Romboides"
+              ],
+              "muscles_secondary": [
+                "Bíceps",
+                "Deltoides posterior"
+              ],
+              "musclewiki_slug": "back",
+              "target_sets": 4,
+              "rep_range": [
+                10,
+                12
+              ],
+              "rir_target": 1,
+              "default_weight_kg": 30,
+              "suggested_range_kg": [
+                22.5,
+                37.5
+              ],
+              "weight_note": "peso total en barra",
+              "notes": "Torso a 45°. Jala hacia el ombligo. Escápulas al final."
+            }
+          ]
+        },
+        {
+          "id": "ss2",
+          "label": "Superserie 2",
+          "rest_between_exercises_sec": 0,
+          "rest_after_set_sec": 90,
+          "tip": "Remo unilateral da más rango. Face pull cuida tus hombros a largo plazo.",
+          "exercises": [
+            {
+              "id": "single_arm_row",
+              "name": "Remo Unilateral (Hantel)",
+              "equipment": "1× Hantel + banco",
+              "muscles_primary": [
+                "Dorsal ancho",
+                "Trapecio"
+              ],
+              "muscles_secondary": [
+                "Bíceps"
+              ],
+              "musclewiki_slug": "back",
+              "target_sets": 3,
+              "rep_range": [
+                10,
+                12
+              ],
+              "rir_target": 1,
+              "default_weight_kg": 15,
+              "suggested_range_kg": [
+                12.5,
+                17.5
+              ],
+              "weight_note": "peso por mancuerna",
+              "notes": "Rodilla y mano apoyadas. Jala el codo hacia el techo. Rota el torso."
+            },
+            {
+              "id": "face_pulls_band",
+              "name": "Face Pulls (Banda)",
+              "equipment": "Banda 15–35 lbs",
+              "muscles_primary": [
+                "Deltoides posterior",
+                "Manguito rotador"
+              ],
+              "muscles_secondary": [
+                "Trapecio medio",
+                "Romboides"
+              ],
+              "musclewiki_slug": "shoulders",
+              "target_sets": 3,
+              "rep_range": [
+                15,
+                20
+              ],
+              "rir_target": 1,
+              "default_weight_kg": null,
+              "suggested_range_kg": null,
+              "weight_note": "banda 15–35 lbs",
+              "notes": "Jala hacia la cara. Codos altos. Crucial para salud del manguito rotador."
+            }
+          ]
+        },
+        {
+          "id": "ss3",
+          "label": "Superserie 3",
+          "rest_between_exercises_sec": 0,
+          "rest_after_set_sec": 75,
+          "tip": "Finisher de bíceps con dos variantes. Martillo activa el braquial también.",
+          "exercises": [
+            {
+              "id": "barbell_curl",
+              "name": "Curl Barra",
+              "equipment": "Barra + discos",
+              "muscles_primary": [
+                "Bíceps braquial"
+              ],
+              "muscles_secondary": [
+                "Braquiorradial"
+              ],
+              "musclewiki_slug": "biceps",
+              "target_sets": 3,
+              "rep_range": [
+                10,
+                12
+              ],
+              "rir_target": 1,
+              "default_weight_kg": 15,
+              "suggested_range_kg": [
+                12.5,
+                20
+              ],
+              "weight_note": "peso total en barra",
+              "notes": "Codos pegados. No balancees el torso. Baja controlado."
+            },
+            {
+              "id": "hammer_curl",
+              "name": "Curl Martillo",
+              "equipment": "2× Hantel",
+              "muscles_primary": [
+                "Braquial",
+                "Braquiorradial"
+              ],
+              "muscles_secondary": [
+                "Bíceps braquial"
+              ],
+              "musclewiki_slug": "biceps",
+              "target_sets": 3,
+              "rep_range": [
+                10,
+                12
+              ],
+              "rir_target": 1,
+              "default_weight_kg": 12.5,
+              "suggested_range_kg": [
+                10,
+                15
+              ],
+              "weight_note": "peso por mancuerna",
+              "notes": "Agarre neutro (pulgar arriba). Alterna brazos o simultáneo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "legs",
+      "name": "LEGS",
+      "full_name": "Cuádriceps · Glúteos · Isquios · Core",
+      "day_label": "Viernes",
+      "color_key": "legs",
+      "warmup": [
+        {
+          "name": "Hip flexor stretch dinámico",
+          "duration_sec": 60,
+          "notes": "Estocadas en el sitio, 30s c/lado"
+        },
+        {
+          "name": "Glute bridge activación",
+          "sets": 2,
+          "reps": 15,
+          "notes": "Sin peso, activa glúteos antes de cargar"
+        },
+        {
+          "name": "Sentadilla goblet (banda)",
+          "sets": 2,
+          "reps": 12,
+          "notes": "Con banda de resistencia ligera, profundidad completa"
+        },
+        {
+          "name": "Movilidad tobillo",
+          "duration_sec": 45,
+          "notes": "Círculos y dorsiflexión contra pared"
+        }
+      ],
+      "superseries": [
+        {
+          "id": "ss1",
+          "label": "Superserie 1",
+          "rest_between_exercises_sec": 0,
+          "rest_after_set_sec": 120,
+          "tip": "Sentadilla + RDL: quad y posterior de muslo. Descanso 120s por alta demanda sistémica.",
+          "exercises": [
+            {
+              "id": "squat",
+              "name": "Sentadilla con Barra",
+              "equipment": "Barra larga + discos",
+              "muscles_primary": [
+                "Cuádriceps",
+                "Glúteo mayor"
+              ],
+              "muscles_secondary": [
+                "Isquiotibiales",
+                "Core"
+              ],
+              "musclewiki_slug": "quadriceps",
+              "target_sets": 4,
+              "rep_range": [
+                10,
+                12
+              ],
+              "rir_target": 1,
+              "default_weight_kg": 30,
+              "suggested_range_kg": [
+                25,
+                40
+              ],
+              "weight_note": "peso total en barra",
+              "notes": "Torso vertical. Profundidad completa. Rodillas siguen pies. Empuja el suelo."
+            },
+            {
+              "id": "romanian_deadlift",
+              "name": "Peso Muerto Rumano (RDL)",
+              "equipment": "Barra larga o 2× Hantel",
+              "muscles_primary": [
+                "Isquiotibiales",
+                "Glúteo mayor"
+              ],
+              "muscles_secondary": [
+                "Erectores",
+                "Core"
+              ],
+              "musclewiki_slug": "hamstrings",
+              "target_sets": 4,
+              "rep_range": [
+                10,
+                12
+              ],
+              "rir_target": 1,
+              "default_weight_kg": 30,
+              "suggested_range_kg": [
+                25,
+                40
+              ],
+              "weight_note": "peso total en barra (o suma 2 mancuernas)",
+              "notes": "Cadera hacia atrás, NO hacia abajo. Siente el estiramiento isquiotibial. Espalda neutra."
+            }
+          ]
+        },
+        {
+          "id": "ss2",
+          "label": "Superserie 2 ⭐ Glúteo Focus",
+          "rest_between_exercises_sec": 0,
+          "rest_after_set_sec": 90,
+          "tip": "Prioridad glúteo. Hip thrust es el ejercicio #1 para desarrollo de glúteos. No lo saltes.",
+          "exercises": [
+            {
+              "id": "hip_thrust",
+              "name": "Hip Thrust / Glute Bridge",
+              "equipment": "Banda 50–125 lbs (o Barra)",
+              "muscles_primary": [
+                "Glúteo mayor"
+              ],
+              "muscles_secondary": [
+                "Isquiotibiales",
+                "Core"
+              ],
+              "musclewiki_slug": "glutes",
+              "target_sets": 4,
+              "rep_range": [
+                12,
+                15
+              ],
+              "rir_target": 1,
+              "default_weight_kg": null,
+              "suggested_range_kg": null,
+              "weight_note": "banda de alta resistencia encima de rodillas",
+              "notes": "Hombros en banco. Banda sobre rodillas. Contrae glúteos 2s arriba. Cadera completa."
+            },
+            {
+              "id": "lunges",
+              "name": "Zancadas Estáticas",
+              "equipment": "2× Hantel",
+              "muscles_primary": [
+                "Cuádriceps",
+                "Glúteo"
+              ],
+              "muscles_secondary": [
+                "Isquiotibiales",
+                "Core"
+              ],
+              "musclewiki_slug": "quadriceps",
+              "target_sets": 3,
+              "rep_range": [
+                10,
+                12
+              ],
+              "rir_target": 1,
+              "default_weight_kg": 10,
+              "suggested_range_kg": [
+                7.5,
+                15
+              ],
+              "weight_note": "peso por mancuerna · 10–12 reps POR PIERNA",
+              "notes": "Rodilla trasera casi toca el suelo. Torso recto. Control total."
+            }
+          ]
+        },
+        {
+          "id": "ss3",
+          "label": "Finisher",
+          "rest_between_exercises_sec": 30,
+          "rest_after_set_sec": 60,
+          "tip": "Bajo impacto articular. Perfecto para terminar sin arruinar la recuperación.",
+          "exercises": [
+            {
+              "id": "calf_raises",
+              "name": "Elevación de Talones",
+              "equipment": "Peso corporal + Hanteln opcional",
+              "muscles_primary": [
+                "Gastrocnemio",
+                "Sóleo"
+              ],
+              "muscles_secondary": [],
+              "musclewiki_slug": "calves",
+              "target_sets": 3,
+              "rep_range": [
+                15,
+                20
+              ],
+              "rir_target": 1,
+              "default_weight_kg": null,
+              "suggested_range_kg": null,
+              "weight_note": "peso corporal (o con mancuernas)",
+              "notes": "Pausa 1s arriba. Baja despacio. Trabaja en escalón si puedes."
+            },
+            {
+              "id": "plank",
+              "name": "Plancha",
+              "equipment": "Peso corporal",
+              "muscles_primary": [
+                "Core",
+                "Transverso"
+              ],
+              "muscles_secondary": [
+                "Glúteos",
+                "Hombros"
+              ],
+              "musclewiki_slug": "core",
+              "target_sets": 3,
+              "rep_range": [
+                30,
+                60
+              ],
+              "rir_target": 0,
+              "default_weight_kg": null,
+              "suggested_range_kg": null,
+              "weight_note": "segundos (no kg)",
+              "notes": "Glúteos apretados. Caderas alineadas. No dejes caer la zona lumbar."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cardio",
+      "name": "CARDIO",
+      "full_name": "Acondicionamiento Cardiovascular",
+      "day_label": "Martes · Sábado",
+      "color_key": "cardio",
+      "warmup": [
+        {
+          "name": "Marcha activa",
+          "duration_sec": 120,
+          "notes": "Camina a ritmo vivo para elevar temperatura"
+        },
+        {
+          "name": "Rotación de cadera dinámica",
+          "duration_sec": 45,
+          "notes": "Círculos amplios c/pierna"
+        },
+        {
+          "name": "Skipping suave in situ",
+          "duration_sec": 30,
+          "notes": "Rodillas al frente, baja intensidad"
+        }
+      ],
+      "superseries": [
+        {
+          "id": "cardio_main",
+          "label": "Bloque principal",
+          "rest_between_exercises_sec": 0,
+          "rest_after_set_sec": 0,
+          "tip": "Ritmo conversacional. Fase 3: una sesión HIIT (20s ON / 40s OFF × 10 rondas).",
+          "exercises": [
+            {
+              "id": "jogging",
+              "name": "Trote / Carrera Exterior",
+              "equipment": "Exterior",
+              "muscles_primary": [],
+              "muscles_secondary": [],
+              "musclewiki_slug": null,
+              "target_sets": 1,
+              "rep_range": [
+                20,
+                35
+              ],
+              "rir_target": null,
+              "default_weight_kg": null,
+              "suggested_range_kg": null,
+              "weight_note": "minutos · sin unidad de peso",
+              "notes": "Progresión: +2 min c/semana. Ritmo en el que puedas mantener conversación."
+            },
+            {
+              "id": "cycling",
+              "name": "Bicicleta Estática",
+              "equipment": "Bicicleta estática",
+              "muscles_primary": [],
+              "muscles_secondary": [],
+              "musclewiki_slug": null,
+              "target_sets": 1,
+              "rep_range": [
+                20,
+                40
+              ],
+              "rir_target": null,
+              "default_weight_kg": null,
+              "suggested_range_kg": null,
+              "weight_note": "minutos",
+              "notes": "Alternativa al trote. Fase 3: HIIT 20s sprint / 40s suave × 10."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "postural_routine": {
+    "name": "Rutina Postural Diaria",
+    "duration_min": 8,
+    "frequency": "daily",
+    "exercises": [
+      {
+        "name": "Hip Flexor Stretch",
+        "type": "timed",
+        "sets": 2,
+        "duration_sec": 45,
+        "notes": "c/lado — corrección anteversión pélvica"
+      },
+      {
+        "name": "Glute Bridge",
+        "type": "reps",
+        "sets": 3,
+        "reps": 15,
+        "notes": "Activación glúteo medio y mayor"
+      },
+      {
+        "name": "Dead Bug",
+        "type": "reps",
+        "sets": 3,
+        "reps": 8,
+        "notes": "c/lado — estabilidad lumbar"
+      },
+      {
+        "name": "Band Pull-Apart",
+        "type": "reps",
+        "sets": 3,
+        "reps": 20,
+        "notes": "Banda ligera — retracción escapular"
+      },
+      {
+        "name": "Chin Tucks",
+        "type": "reps",
+        "sets": 2,
+        "reps": 10,
+        "notes": "5 seg c/u — corrección postura cervical"
+      }
+    ]
+  },
+  "supplements": [
+    {
+      "priority": 1,
+      "name": "Whey Protein",
+      "dose": "1 scoop/día",
+      "timing": "Post-entrenamiento o desayuno"
+    },
+    {
+      "priority": 2,
+      "name": "Creatina Monohidrato",
+      "dose": "5g/día",
+      "timing": "Cualquier momento, con agua"
+    },
+    {
+      "priority": 3,
+      "name": "Vitamina D3+K2",
+      "dose": "2000–4000 UI",
+      "timing": "Con comida que tenga grasa"
+    },
+    {
+      "priority": 4,
+      "name": "Vitamina B12",
+      "dose": "1000 mcg/semana",
+      "timing": "Mañana"
+    },
+    {
+      "priority": 5,
+      "name": "Omega-3 Algas",
+      "dose": "1–2g EPA+DHA",
+      "timing": "Con comida"
+    },
+    {
+      "priority": 6,
+      "name": "Magnesio Glicinato",
+      "dose": "300mg",
+      "timing": "Noche, antes de dormir"
+    }
+  ]
+}

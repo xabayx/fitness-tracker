@@ -1,0 +1,67 @@
+@echo off
+title FitForge — Local Server
+color 0A
+cd /d "%~dp0"
+
+echo.
+echo  ╔══════════════════════════════════╗
+echo  ║   ⚡ FitForge Workout Tracker    ║
+echo  ║   Iniciando servidor local...    ║
+echo  ╚══════════════════════════════════╝
+echo.
+echo  Carpeta: %~dp0
+echo.
+
+:: Check Python
+python --version >nul 2>&1
+if %errorlevel% == 0 (
+    echo  [OK] Python encontrado
+    goto :start_python
+)
+
+python3 --version >nul 2>&1
+if %errorlevel% == 0 (
+    echo  [OK] Python3 encontrado
+    goto :start_python3
+)
+
+:: Fallback Node.js
+npx --version >nul 2>&1
+if %errorlevel% == 0 (
+    echo  [OK] Node.js encontrado
+    goto :start_node
+)
+
+echo  [ERROR] No se encontro Python ni Node.js.
+echo  Instala Python: https://python.org (marca "Add to PATH")
+echo.
+pause
+exit /b 1
+
+:start_python
+echo  [INFO] Servidor arrancando en http://localhost:8080
+echo  [INFO] Presiona Ctrl+C para detener
+echo.
+:: Esperar 2s para que Python este listo antes de abrir browser
+start /b "" cmd /c "timeout /t 2 /nobreak >nul && start \"\" \"http://localhost:8080\""
+python -m http.server 8080
+goto :end
+
+:start_python3
+echo  [INFO] Servidor arrancando en http://localhost:8080
+echo  [INFO] Presiona Ctrl+C para detener
+echo.
+start /b "" cmd /c "timeout /t 2 /nobreak >nul && start \"\" \"http://localhost:8080\""
+python3 -m http.server 8080
+goto :end
+
+:start_node
+echo  [INFO] Servidor arrancando en http://localhost:8080
+echo  [INFO] Presiona Ctrl+C para detener
+echo.
+start /b "" cmd /c "timeout /t 2 /nobreak >nul && start \"\" \"http://localhost:8080\""
+npx serve -l 8080 .
+goto :end
+
+:end
+pause
